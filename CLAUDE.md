@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `db-snap` is a single-file Bash CLI for managing Drupal MariaDB snapshots on a local Wodby docker stack (single-site or multisite). It wraps `docker compose exec mariadb mysqldump|mysql` and `drush` to: save labeled dumps, restore them, and rebuild a site DB from the newest project dump (with `drush cim`).
 
-It is a personal tool, not a packaged project — there is no test suite, lockfile, or CI.
+It is a personal tool, not a packaged project — there is no lockfile or CI (tests: bats, see "Verifying changes").
 
 Git repo: `~/.local/share/db-snap/` → `https://github.com/LiquidMonkey/db-snap`. The installed paths are **symlinks** into the repo, so edits in the repo are live immediately — edit the repo files, not the symlinks' targets elsewhere.
 
@@ -18,6 +18,7 @@ Git repo: `~/.local/share/db-snap/` → `https://github.com/LiquidMonkey/db-snap
 | `~/.local/share/db-snap/_db-snap` | Zsh completion. Mirrors the dispatcher; must be updated when the command surface changes. Symlinked from `~/.oh-my-zsh/custom/completions/_db-snap`. |
 | `~/.local/share/db-snapshots/<project>/[<site>/]<label>.sql.gz` | Snapshot store (not in the repo). Layout differs single-site vs multisite (see Invariants). |
 | `~/.local/share/db-snap/CLAUDE.md` | This file. |
+| `~/.local/share/db-snap/skill/SKILL.md` | Claude Code skill for *using* db-snap (non-interactive `-y`, ask vs confirm, exit codes). Symlinked from `~/.claude/skills/db-snap`. Update it when flags, prompts, exit codes or the command surface change. |
 | `~/.local/share/db-snap/README.md` | User-facing install guide and config reference. |
 
 ## Command surface

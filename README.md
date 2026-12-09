@@ -73,6 +73,15 @@ autoload -Uz compinit && compinit
 
 Then `rm -f ~/.zcompdump* && exec zsh`.
 
+### 3. The Claude Code skill (optional)
+
+Teaches Claude Code to run db-snap non-interactively (`-y`, site args, exit codes) and to leave data-correctness prompts to you:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s ~/.local/share/db-snap/skill ~/.claude/skills/db-snap
+```
+
 ## First use
 
 Inside a project root:
